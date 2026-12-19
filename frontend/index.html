@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>求职雷达 · Recruit_app</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="stylesheet" href="/assets/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar / Mobile Bottom Navigation -->
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <img src="/assets/icon.svg" alt="" class="brand-icon" width="32" height="32" />
+        <div>
+          <div class="brand-title">求职雷达</div>
+          <div class="brand-sub">Recruit_app · 央国企/公考聚合</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="feed" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">📡</span>
+          <span class="nav-label">岗位流</span>
+        </button>
+        <button class="nav-item" data-view="urgent">
+          <span class="nav-icon" aria-hidden="true">⏰</span>
+          <span class="nav-label">临近截止</span>
+          <span class="nav-badge" id="nav-urgent-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="tracker">
+          <span class="nav-icon" aria-hidden="true">📋</span>
+          <span class="nav-label">我的投递</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon" aria-hidden="true">⚙️</span>
+          <span class="nav-label">源与设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-block" id="btn-open-add-sidebar">+ 手动速录岗位</button>
+        <button class="btn btn-ghost btn-block" id="btn-sync-sidebar">↻ 立即采集更新</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">岗位信息流</h1>
+          <span class="page-subtitle" id="page-subtitle">央国企 · 银行 · 公务员 · 事业编 · 教资</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-sm" id="btn-sync-top" title="立即从已启用数据源抓取">
+            <span id="sync-spinner" class="spinner" hidden></span>
+            <span>立即刷新</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-open-add-top">+ 速录</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- KPI Summary Strip -->
+        <section class="stats-grid" aria-label="核心统计">
+          <button class="stat-card" data-jump="feed">
+            <span class="stat-label">今日新增</span>
+            <strong class="stat-value" id="stat-new-today">0</strong>
+          </button>
+          <button class="stat-card stat-critical" data-jump="urgent">
+            <span class="stat-label">3 天内截止</span>
+            <strong class="stat-value" id="stat-urgent-3d">0</strong>
+          </button>
+          <button class="stat-card stat-saved" data-jump="tracker:saved">
+            <span class="stat-label">想投收藏</span>
+            <strong class="stat-value" id="stat-saved">0</strong>
+          </button>
+          <button class="stat-card stat-applied" data-jump="tracker:applied">
+            <span class="stat-label">已投递</span>
+            <strong class="stat-value" id="stat-applied">0</strong>
+          </button>
+        </section>
+
+        <!-- VIEW 1: FEED & URGENT -->
+        <section id="view-jobs" class="view-section">
+          <div class="toolbar">
+            <div class="search-box">
+              <input
+                type="search"
+                id="search-input"
+                placeholder="搜索岗位名称、单位、城市或备注..."
+                aria-label="搜索岗位"
+              />
+            </div>
+            <div class="toolbar-controls">
+              <select id="sort-select" aria-label="排序方式">
+                <option value="latest">最新入库优先</option>
+                <option value="deadline">临近截止优先</option>
+              </select>
+              <input
+                type="text"
+                id="location-input"
+                class="location-filter"
+                placeholder="地区筛选（如 北京）"
+                aria-label="地区筛选"
+              />
+            </div>
+          </div>
+
+          <div class="chip-bar" id="category-chips" role="tablist" aria-label="岗位类别筛选">
+            <button class="chip active" data-cat="全部" role="tab" aria-selected="true">全部</button>
+            <button class="chip" data-cat="央国企" role="tab" aria-selected="false">央国企</button>
+            <button class="chip" data-cat="银行" role="tab" aria-selected="false">银行</button>
+            <button class="chip" data-cat="公务员" role="tab" aria-selected="false">公务员</button>
+            <button class="chip" data-cat="事业编" role="tab" aria-selected="false">事业编</button>
+            <button class="chip" data-cat="教资" role="tab" aria-selected="false">教资</button>
+            <button class="chip" data-cat="其他" role="tab" aria-selected="false">其他</button>
+          </div>
+
+          <!-- Smart Topic & Target-Region Quick Filters -->
+          <div class="quick-filter-bar" id="quick-filters" aria-label="专题与重点地区快捷筛选">
+            <button class="qchip" data-tag="💻计算机匹配">💻 计算机匹配</button>
+            <button class="qchip" data-tag="📡运营商">📡 运营商</button>
+            <button class="qchip" data-tag="🏦银行科技">🏦 银行科技</button>
+            <button class="qchip" data-tag="⚡电网">⚡ 电网专题</button>
+            <button class="qchip" data-tag="🍃烟草">🍃 烟草专题</button>
+            <button class="qchip" data-tag="🎓校招">🎓 仅看校招</button>
+            <span class="qdivider" aria-hidden="true"></span>
+            <button class="qchip qchip-loc" data-loc="河南">河南</button>
+            <button class="qchip qchip-loc" data-loc="陕西">陕西</button>
+            <button class="qchip qchip-loc" data-loc="西安">西安</button>
+            <button class="qchip qchip-loc" data-loc="山东">山东</button>
+            <button class="qchip qchip-loc" data-loc="重庆">重庆</button>
+          </div>
+
+          <!-- Tracker Sub-tabs (shown only in tracker view) -->
+          <div class="subtab-bar" id="tracker-subtabs" hidden>
+            <button class="subtab active" data-status="saved">⭐ 想投清单</button>
+            <button class="subtab" data-status="applied">✅ 已投递</button>
+            <button class="subtab" data-status="ignored">🙈 已忽略</button>
+          </div>
+
+          <div id="jobs-list" class="jobs-grid" aria-live="polite"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">📭</div>
+            <h2 id="empty-title">暂无匹配的岗位记录</h2>
+            <p id="empty-desc">你可以点击上方「立即刷新」从国聘网/国家大学生就业服务平台拉取最新校招，或导入演示数据体验完整流程。</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary" id="btn-empty-sync">立即采集一次</button>
+              <button class="btn btn-secondary" id="btn-seed-demo">导入演示数据</button>
+            </div>
+          </div>
+
+          <div id="pagination" class="pagination" hidden>
+            <button class="btn btn-secondary btn-sm" id="btn-prev-page">上一页</button>
+            <span id="page-info" class="page-info">第 1 页</span>
+            <button class="btn btn-secondary btn-sm" id="btn-next-page">下一页</button>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SOURCES & SETTINGS -->
+        <section id="view-settings" class="view-section" hidden>
+          <div class="settings-grid">
+            <!-- Panel 1: Source Health -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>数据源健康监控</h2>
+                  <p class="muted">Tier 1 为公开结构化 API，Tier 2 为官网公告页（按需开启）</p>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btn-run-all-sources">全部采集</button>
+              </div>
+              <div id="sources-list" class="source-list"></div>
+            </div>
+
+            <!-- Panel 2: Digest & Push -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>每日摘要与微信推送</h2>
+                  <p class="muted" id="push-channel-info">当前推送渠道：未配置</p>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-secondary btn-sm" id="btn-preview-digest">预览简报</button>
+                  <button class="btn btn-primary btn-sm" id="btn-send-digest">立即推送</button>
+                </div>
+              </div>
+              <pre id="digest-preview" class="digest-preview" hidden></pre>
+              <h3 class="sub-heading">最近推送记录</h3>
+              <div id="digest-logs" class="digest-logs"></div>
+            </div>
+
+            <!-- Panel 3: Filtering Rules -->
+            <div class="panel panel-full">
+              <div class="panel-header">
+                <div>
+                  <h2>过滤与去噪规则（实时写入 rules/rules.yaml）</h2>
+                  <p class="muted">多个关键词请用英文逗号或换行分隔；留空地区表示关注全国</p>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btn-save-rules">保存规则</button>
+              </div>
+              <form id="rules-form" class="form-grid">
+                <label class="field">
+                  <span>重点关注地区（如：北京, 上海, 浙江）</span>
+                  <textarea id="rule-locations" rows="2" placeholder="留空表示全国"></textarea>
+                </label>
+                <label class="field">
+                  <span>重点关注类别（可选：央国企, 银行, 公务员, 事业编, 教资）</span>
+                  <textarea id="rule-categories" rows="2" placeholder="留空表示全部类别"></textarea>
+                </label>
+                <label class="field">
+                  <span>正向关键词（用于人社/国资委官网公告筛选）</span>
+                  <textarea id="rule-positive" rows="3"></textarea>
+                </label>
+                <label class="field">
+                  <span>负向排除词（自动过滤成绩公示、拟聘用名单等噪音）</span>
+                  <textarea id="rule-negative" rows="3"></textarea>
+                </label>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Native Dialog: Manual Quick-Add Job -->
+  <dialog id="add-job-dialog" class="modal" aria-labelledby="add-dialog-title">
+    <form id="add-job-form" class="modal-card">
+      <div class="modal-header">
+        <h2 id="add-dialog-title">手动速录岗位（公众号 / 登录站兜底）</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>岗位或公告标题 *</span>
+          <input type="text" name="title" required minlength="2" maxlength="200" placeholder="例如：中国航天科技集团 2027 届校园招聘" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>招聘单位</span>
+            <input type="text" name="company" maxlength="120" placeholder="例如：航天科技一院" />
+          </label>
+          <label class="field">
+            <span>类别</span>
+            <select name="category">
+              <option value="央国企">央国企</option>
+              <option value="银行">银行</option>
+              <option value="公务员">公务员</option>
+              <option value="事业编">事业编</option>
+              <option value="教资">教资</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>工作地点</span>
+            <input type="text" name="location" maxlength="80" placeholder="例如：北京 / 上海" />
+          </label>
+          <label class="field">
+            <span>网申截止日期</span>
+            <input type="date" name="deadline" />
+          </label>
+        </div>
+        <label class="field">
+          <span>公告或网申链接 *</span>
+          <input type="url" name="url" required placeholder="https://..." />
+        </label>
+        <label class="field">
+          <span>个人备注（内推码、笔试时间等）</span>
+          <textarea name="notes" rows="2" placeholder="可选"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog>取消</button>
+        <button type="submit" class="btn btn-primary">保存到「想投清单」</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Dialog: Edit Job Notes & Deadline -->
+  <dialog id="notes-dialog" class="modal" aria-labelledby="notes-dialog-title">
+    <form id="notes-form" class="modal-card">
+      <div class="modal-header">
+        <h2 id="notes-dialog-title">投递进度与备注</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="id" />
+        <p id="notes-job-title" class="modal-job-title"></p>
+        <div class="field-row">
+          <label class="field">
+            <span>投递状态</span>
+            <select name="user_status">
+              <option value="new">待看</option>
+              <option value="saved">⭐ 想投</option>
+              <option value="applied">✅ 已投递</option>
+              <option value="ignored">🙈 忽略</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>截止日期（可手动补全）</span>
+            <input type="date" name="deadline" />
+          </label>
+        </div>
+        <label class="field">
+          <span>个人备注（网申账号、笔试/面试时间、岗位要求）</span>
+          <textarea name="notes" rows="4" placeholder="例如：已投简历，预计 12 月中旬统一笔试"></textarea>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-ghost" id="btn-delete-job">删除</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-secondary" data-close-dialog>取消</button>
+        <button type="submit" class="btn btn-primary">保存修改</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Live Toast Container -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

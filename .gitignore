@@ -1,0 +1,42 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime & secrets
+.env
+data/*.db
+data/*.db-wal
+data/*.db-shm
+logs/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+*.db.users/
+*.db.backups/
+data/restore*/
+
+# Private workspaces, local configuration and backups
+.env.*
+!.env.example
+/data/
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.log
+
+# Generated output and private development records
+/web/dist/
+coverage/
+playwright-report/
+test-results/
+/docs/issues/
+*.docx
+*.pdf

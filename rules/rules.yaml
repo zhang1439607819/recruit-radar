@@ -1,0 +1,318 @@
+# Recruit_app 个性化规则配置（计算机研究生 · 河南/陕西西安/山东/重庆 + 电网/烟草/央国企）
+
+preferred_locations:
+  - 河南
+  - 郑州
+  - 陕西
+  - 西安
+  - 山东
+  - 济南
+  - 青岛
+  - 重庆
+
+preferred_categories: []
+
+# 定向检索关键词（用于国聘网等支持关键词检索的公开接口）
+search_keywords:
+  - 国家电网
+  - 南方电网
+  - 烟草
+  - 中国移动
+  - 中国联通
+  - 中国电信
+  - 银行
+  - 金融科技
+  - 计算机
+  - 软件开发
+  - 人工智能
+  - 大数据
+  - 网络安全
+  - 大模型
+  - 科研院所
+  - 研究所
+  - 云计算
+  - 嵌入式
+
+# 计算机专业研究生匹配关键词（命中自动打「💻计算机匹配」高亮标签）
+cs_keywords:
+  - 计算机
+  - 软件
+  - 算法
+  - 人工智能
+  - AI
+  - 大数据
+  - 后端
+  - 前端
+  - 全栈
+  - 开发工程师
+  - 研发工程师
+  - 网络安全
+  - 信息安全
+  - 运维
+  - 云计算
+  - 数据分析
+  - 数据科学
+  - 通信
+  - 嵌入式
+  - 信息技术
+  - 信息科技
+  - 金融科技
+  - 科技菁英
+  - 数字化
+  - 信通
+  - 电子信息
+  - 专业不限
+
+# 正向关键词：用于人社官网/公告页 HTML 采集时筛选招聘公告
+positive_keywords:
+  - 招聘
+  - 招录
+  - 选调
+  - 校园招聘
+  - 校招
+  - 事业单位
+  - 公务员
+  - 教师招聘
+  - 教师资格
+  - 教资
+  - 人才引进
+  - 三支一扶
+  - 管培生
+  - 应届
+  - 公开遴选
+
+# 负向关键词：排除成绩公示、拟聘用/拟补录名单、非招聘行政通知等噪音
+negative_keywords:
+  - 拟聘用
+  - 拟录用
+  - 拟补录
+  - 拟接收
+  - 拟进入试用期
+  - 拟聘人员
+  - 补录人员公示
+  - 中榜
+  - 成绩公示
+  - 笔试成绩
+  - 面试成绩
+  - 笔试合格分数线
+  - 面试公告
+  - 报名确认须知
+  - 网上报名须知
+  - 未收费证明
+  - 邀请函
+  - 训练营
+  - 模拟面试
+  - 高级研修
+  - 体检通知
+  - 考察名单
+  - 资格复审
+  - 递补
+  - 放弃录用
+  - 取消岗位
+  - 录用公示
+  - 评审合格
+  - 劳动能力鉴定
+  - 资格认定
+  - 温馨提醒
+  - 注意事项
+  - 违规违纪
+  - 培训机构
+  - 报名申请表
+  - 发展规划
+  - 意见建议
+  - 接听客服
+  - 挽卡
+  - 外包
+  - 催收
+  - 电销
+  - 综合网格
+  - 信用卡营销
+  - 大堂经理
+
+# 类别自动识别关键词映射
+category_rules:
+  公务员:
+    - 公务员
+    - 选调生
+    - 国考
+    - 省考
+    - 参公
+    - 公开遴选
+  教资:
+    - 教师资格
+    - 教资
+    - 教师招聘
+    - 教育系统
+    - 中小学教师
+    - 实验中学
+    - 高校辅导员
+    - 教研人员
+  事业编:
+    - 事业单位
+    - 事业编
+    - 人才引进
+    - 三支一扶
+    - 军队文职
+    - 科研院所
+    - 党校
+  银行:
+    - 银行
+    - 农信社
+    - 农商行
+    - 人民银行
+    - 成方金融科技
+    - 成方金科
+    - 沪联金融科技
+    - 建信金科
+    - 兴业数金
+    - 银联
+    - 网联
+    - 农发行
+    - 国开行
+    - 进出口银行
+    - 工商银行
+    - 建设银行
+    - 农业银行
+    - 中国银行
+    - 交通银行
+    - 邮储银行
+    - 招商银行
+    - 中信银行
+    - 兴业银行
+    - 浦发银行
+    - 民生银行
+    - 光大银行
+    - 平安银行
+    - 华夏银行
+    - 广发银行
+    - 中原银行
+    - 长安银行
+    - 秦农银行
+    - 齐鲁银行
+    - 重庆银行
+  央国企:
+    - 央企
+    - 国企
+    - 国有企业
+    - 国家电网
+    - 南方电网
+    - 电网
+    - 烟草
+    - 中烟
+    - 中石油
+    - 中石化
+    - 中海油
+    - 中国移动
+    - 中移
+    - 中国联通
+    - 联合网络通信
+    - 联通数科
+    - 中国电信
+    - 天翼云
+    - 中国铁塔
+    - 铁塔
+    - 中国广电
+    - 中建
+    - 中铁
+    - 中交
+    - 航天
+    - 航空
+    - 兵器
+    - 铁路局
+    - 东方电气
+    - 中国建材
+    - 诚通
+    - 融通
+
+# Tier 2 省级人社 / 人事考试官网配置（重点已开启：河南、陕西西安、山东、重庆）
+provincial_hr_sources:
+  - id: hr_henan
+    name: 河南省人事考试中心（首页）
+    province: 河南
+    url: http://www.hnrsks.com/
+    link_selector: a
+    href_contains: article
+    enabled: true
+    default_category: 事业编
+  - id: hr_henan_zngg
+    name: 河南省人事考试中心（站内公告）
+    province: 河南
+    url: http://www.hnrsks.com/sitesources/hnsrskszx/page_pc/zngg/list1.html
+    extra_urls:
+      - http://www.hnrsks.com/sitesources/hnsrskszx/page_pc/zngg/list2.html
+    link_selector: a
+    href_contains: article
+    enabled: true
+    default_category: 公务员
+  - id: hr_shaanxi
+    name: 陕西省人社厅（通知公告）
+    province: 陕西
+    url: https://rst.shaanxi.gov.cn/sy/tzgg/
+    link_selector: a
+    href_contains: /t20
+    enabled: true
+    default_category: 事业编
+  - id: hr_xian
+    name: 西安市人社局（官方公告）
+    province: 西安
+    url: http://xahrss.xa.gov.cn/
+    link_selector: a
+    href_contains: /xwzx/
+    enabled: true
+    default_category: 事业编
+  - id: hr_shandong
+    name: 山东人事考试信息网
+    province: 山东
+    url: http://hrss.shandong.gov.cn/rsks/
+    link_selector: a
+    href_contains: ""
+    enabled: true
+    default_category: 事业编
+  - id: hr_chongqing_sydw
+    name: 重庆市人力社保局（事业单位公开招聘）
+    province: 重庆
+    url: https://rlsbj.cq.gov.cn/zwxx_182/sydw/
+    extra_urls:
+      - https://rlsbj.cq.gov.cn/zwxx_182/sydw/sydwgkzp2026/index_1.html
+    link_selector: a
+    href_contains: t20
+    enabled: true
+    default_category: 事业编
+  - id: hr_chongqing_tzgg
+    name: 重庆市人力社保局（通知公告）
+    province: 重庆
+    url: https://rlsbj.cq.gov.cn/zwxx_182/tzgg/
+    link_selector: a
+    href_contains: t20
+    enabled: true
+    default_category: 公务员
+  - id: hr_beijing_sydw
+    name: 北京市人社局（事业单位公开招聘）
+    province: 北京
+    url: https://rsj.beijing.gov.cn/xxgk/gkzp/
+    extra_urls:
+      - https://rsj.beijing.gov.cn/xxgk/gkzp/index_1.html
+    link_selector: a
+    href_contains: t202
+    enabled: true
+    default_category: 事业编
+  - id: hr_shanghai_sydw
+    name: 上海市人社局（事业单位公开招聘）
+    province: 上海
+    url: https://rsj.sh.gov.cn/tzpgg_17408/index.html
+    extra_urls:
+      - https://rsj.sh.gov.cn/tzpgg_17408/index_2.html
+    link_selector: a
+    href_contains: t0035_
+    enabled: true
+    default_category: 事业编
+  - id: hr_guangdong_sydw
+    name: 广东省人社厅（事业单位公开招聘）
+    province: 广东
+    url: https://hrss.gd.gov.cn/zwgk/sydwzp/zpgg/index.html
+    link_selector: a
+    href_contains: post_
+    enabled: true
+    default_category: 事业编
+
+rss_sources: []

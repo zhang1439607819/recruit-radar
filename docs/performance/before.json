@@ -1,0 +1,148 @@
+{
+  "rows": 4000,
+  "day": "2026-12-19",
+  "python": "3.10.1",
+  "sqlite": "3.35.5",
+  "results": {
+    "latest": {
+      "path": "/api/jobs?page_size=15",
+      "requests": 80,
+      "concurrency": 4,
+      "errors": 0,
+      "first_ms": 16.28,
+      "p50_ms": 4.87,
+      "p95_ms": 5.77,
+      "rps": 795.26,
+      "selects": 2,
+      "plans": [
+        [
+          "SCAN TABLE jobs"
+        ],
+        [
+          "SCAN TABLE jobs USING INDEX idx_jobs_first_seen",
+          "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+        ]
+      ],
+      "signature": "6908f5ccffa55fb8",
+      "candidates": null
+    },
+    "category": {
+      "path": "/api/jobs?category=银行&page_size=15",
+      "requests": 80,
+      "concurrency": 4,
+      "errors": 0,
+      "first_ms": 2.26,
+      "p50_ms": 5.06,
+      "p95_ms": 6.91,
+      "rps": 757.8,
+      "selects": 2,
+      "plans": [
+        [
+          "SEARCH TABLE jobs USING INDEX idx_jobs_category (category=?)"
+        ],
+        [
+          "SCAN TABLE jobs USING INDEX idx_jobs_first_seen",
+          "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+        ]
+      ],
+      "signature": "62a563ea1b56a406",
+      "candidates": null
+    },
+    "urgent": {
+      "path": "/api/jobs?only_urgent=true&sort_by=deadline&page_size=15",
+      "requests": 80,
+      "concurrency": 4,
+      "errors": 0,
+      "first_ms": 4.32,
+      "p50_ms": 10.47,
+      "p95_ms": 15.08,
+      "rps": 353.64,
+      "selects": 2,
+      "plans": [
+        [
+          "SCAN TABLE jobs"
+        ],
+        [
+          "SCAN TABLE jobs",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      ],
+      "signature": "a7d89db7cae1300b",
+      "candidates": null
+    },
+    "stats": {
+      "path": "/api/stats",
+      "requests": 80,
+      "concurrency": 4,
+      "errors": 0,
+      "first_ms": 7.55,
+      "p50_ms": 13.43,
+      "p95_ms": 14.89,
+      "rps": 292.64,
+      "selects": 11,
+      "plans": [
+        [
+          "SCAN TABLE jobs"
+        ],
+        [
+          "SCAN TABLE jobs"
+        ],
+        [
+          "SCAN TABLE jobs"
+        ],
+        [
+          "SEARCH TABLE jobs USING INDEX idx_jobs_user_status (user_status=?)"
+        ],
+        [
+          "SEARCH TABLE jobs USING INDEX idx_jobs_user_status (user_status=?)"
+        ],
+        [
+          "SEARCH TABLE jobs USING COVERING INDEX idx_jobs_user_status (user_status=?)"
+        ],
+        [
+          "SEARCH TABLE jobs USING COVERING INDEX idx_jobs_user_status (user_status=?)"
+        ],
+        [
+          "SEARCH TABLE jobs USING INDEX idx_jobs_user_status (user_status=?)"
+        ],
+        [
+          "SCAN TABLE jobs"
+        ],
+        [
+          "SCAN TABLE jobs USING INDEX idx_jobs_category"
+        ],
+        [
+          "SCAN TABLE source_health"
+        ]
+      ],
+      "signature": "7c8a3d1affcf7511",
+      "candidates": null
+    },
+    "rank": {
+      "path": "/api/recommendations/rank",
+      "requests": 20,
+      "concurrency": 2,
+      "errors": 0,
+      "first_ms": 569.88,
+      "p50_ms": 894.43,
+      "p95_ms": 912.02,
+      "rps": 2.23,
+      "selects": 3,
+      "plans": [
+        [
+          "SCAN TABLE jobs AS j USING INDEX idx_jobs_first_seen",
+          "SEARCH TABLE job_analysis AS a USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR RIGHT PART OF ORDER BY"
+        ],
+        [
+          "SCAN TABLE jobs"
+        ],
+        [
+          "SEARCH TABLE job_embeddings USING INDEX idx_job_embeddings_model (model_id=?)"
+        ]
+      ],
+      "signature": "bdaddb008ac1df23",
+      "candidates": 850
+    }
+  }
+}

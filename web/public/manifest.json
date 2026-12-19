@@ -1,0 +1,18 @@
+{
+  "name": "Recruit_app · 求职信息聚合与截止提醒",
+  "short_name": "求职雷达",
+  "description": "个人央国企/公考/事业编/教资招聘聚合、临近截止标红提醒与投递进度追踪",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#425be5",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

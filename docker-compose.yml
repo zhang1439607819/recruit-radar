@@ -1,0 +1,15 @@
+services:
+  recruit-radar:
+    build: .
+    container_name: recruit-radar
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_PATH=/app/data/recruit.db
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+      - ./rules:/app/rules:ro
