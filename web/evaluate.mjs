@@ -88,16 +88,22 @@ console.table(
     }),
   ),
 );
-for (const [i, key] of [
-  "基础 Recall@3",
-  "基础 MRR@3",
-  "基础 NDCG@3",
-  "混排 Recall@3",
-  "混排 MRR@3",
-  "混排 NDCG@3",
-].entries()) {
-  console.log(
-    key,
-    (table.reduce((s, row) => s + row[i + 1], 0) / table.length).toFixed(3),
-  );
+// V2.5.4 synthetic set. Compare at the same three decimals shown in reports.
+const baselines = [
+  ["基础 Recall@3", 0.583],
+  ["基础 MRR@3", 1],
+  ["基础 NDCG@3", 0.671],
+  ["混排 Recall@3", 1],
+  ["混排 MRR@3", 1],
+  ["混排 NDCG@3", 0.993],
+];
+for (const [i, [key, minimum]] of baselines.entries()) {
+  const score = table.reduce((sum, row) => sum + row[i + 1], 0) / table.length;
+  const displayed = score.toFixed(3);
+  console.log(key, displayed);
+  if (process.argv.includes("--check") &&
+      (!Number.isFinite(score) || Number(displayed) < minimum)) {
+    console.error(`${key} 低于回归基线，实测 ${displayed}，要求至少 ${minimum}`);
+    process.exitCode = 1;
+  }
 }

@@ -191,6 +191,11 @@ def test_heldout_benchmark_v16_beats_baselines() -> None:
     assert s["multi_stage"]["ndcg_at_5"] > s["semantic"]["ndcg_at_5"] > s["basic"]["ndcg_at_5"]
     assert s["multi_stage"]["oov_recall_at_3"] > s["semantic"]["oov_recall_at_3"]
     assert len(report["by_source"]) >= 7
+    # Relative ordering alone can pass when all three strategies regress.
+    floors = {"recall_at_3": 0.964, "ndcg_at_5": 0.982, "oov_recall_at_3": 0.929}
+    for metric, minimum in floors.items():
+        actual = s["multi_stage"][metric]
+        assert round(actual, 3) >= minimum, f"{metric}: {actual} < {minimum}"
 
 
 def test_v16_recommend_endpoints_cache_logs_and_feedback(tmp_path: Path) -> None:

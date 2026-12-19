@@ -37,7 +37,11 @@ p._p.append(field)
 def picture(cell,key,caption,height):
     p=cell.paragraphs[0]
     p.alignment=1
-    p.add_run().add_picture(str(root/'issues'/f'{key}.png'),height=Inches(height))
+    path = root / 'issues' / f'{key}.png'
+    if path.is_file():
+        p.add_run().add_picture(str(path), height=Inches(height))
+    else:
+        p.add_run('截图仅保留在本地')
     cell.add_paragraph(caption,'Caption').alignment=1
 
 def issue(num,title,key,caption,items):
@@ -347,9 +351,11 @@ d.add_heading('下一步',2)
 d.add_paragraph('账户模式目前用于本机验证。简历、画像、推荐和定时提醒仍待按用户隔离。历史私人数据需由原所有者确认归属后再迁移。')
 d.add_heading('23    登录后门户消失，旧标签页报 401 和 404',1).paragraph_format.page_break_before=True
 d.add_paragraph('2026 年 12 月 18 日，V2.3 统一账户门户。用户从两个终端启动后，在同一地址打开的页面都只显示简化岗位列表。')
-d.add_picture(str(root/'issues/63200a00.png'),width=Inches(6.35))
+if (root/'issues/63200a00.png').is_file():
+    d.add_picture(str(root/'issues/63200a00.png'),width=Inches(6.35))
 d.add_paragraph('终端记录显示岗位请求未通过会话校验，统计与日程接口未找到。','Caption')
-d.add_picture(str(root/'issues/90809910.png'),width=Inches(5.9))
+if (root/'issues/90809910.png').is_file():
+    d.add_picture(str(root/'issues/90809910.png'),width=Inches(5.9))
 d.add_paragraph('原首页地址仍为 #home，但账户预览版只挂载了简化列表。','Caption')
 d.add_heading('原因',2)
 d.add_paragraph('两个服务使用同一端口。页面启动时根据服务模式选择不同的前端。旧门户请求缺少账户会话头，预览后端也没有注册统计和日程路由。仅切换标签页无法改变后端服务。')
@@ -394,7 +400,8 @@ d.add_heading('使用边界',2)
 d.add_paragraph('会话撤销不会远程清空浏览器中已经显示的内容。后台只展示账户管理所需字段。登录凭据、简历内容和私人备注不进入用户列表或变更记录。')
 d.add_heading('26    新账户已注册，管理列表却返回 404',1).paragraph_format.page_break_before=True
 d.add_paragraph('2026 年 12 月 18 日，V2.3 统一账户门户。')
-d.add_picture(str(root/'issues/b264e10e.png'),width=Inches(6.4))
+if (root/'issues/b264e10e.png').is_file():
+    d.add_picture(str(root/'issues/b264e10e.png'),width=Inches(6.4))
 d.add_paragraph('用户管理接口连续返回 404，同一服务的监控和推荐接口仍返回 200。','Caption')
 d.add_heading('定位过程',2)
 d.add_paragraph('只读检查主库，确认新账户和管理员账户均存在。磁盘上的代码已注册用户管理路由，8000 端口的服务却仍返回 404，主库也没有新版启动时添加的字段。旧进程继续运行，浏览器已加载新页面。')
@@ -485,4 +492,13 @@ d.add_paragraph('为最新、分类和临期列表增加索引。工作台按类
 d.add_heading('复测结果与适用范围',2)
 d.add_paragraph('工作台并发 4，预热后 80 次请求的 P95 从 14.89 毫秒降至 9.57 毫秒。推荐有 850 个候选，并发 2，预热后 20 次请求的 P95 从 912.02 毫秒降至 327.03 毫秒。')
 d.add_paragraph('五组响应摘要与基线一致。测试使用进程内接口和本地编码器，未测公网、账户同步或外部模型耗时。复测方法和查询计划保存在 docs/performance 目录。')
+d.add_heading('36    排序分数下降，为什么测试仍然通过',1).paragraph_format.page_break_before=True
+d.add_heading('发现问题',2)
+d.add_paragraph('前端评测打印了六项分数，但即使排序效果下降，命令仍然返回成功。后端已有不同策略之间的比较，当所有策略同时退步时，相对顺序仍可能不变。')
+d.add_heading('解决方法',2)
+d.add_paragraph('建立本地 Git 版本基线，将账户数据库、密钥、截图和简历排除在版本库之外。新增统一检查脚本，供开发者和 GitHub Actions 共用。后端测试使用临时数据库和离线编码器。')
+d.add_paragraph('前端在检查模式下逐项比较六项指标，后端为多阶段排序增加三项最低分。分数与报告保持相同精度。低于门槛时，日志会显示具体指标和分数，命令返回失败。')
+d.add_heading('复测方法与边界',2)
+d.add_paragraph('从本地提交导出干净副本，按锁文件安装前端依赖并执行检查。另在临时副本中将基础 Recall@3 门槛从 0.583 提至 0.999，实测分数为 0.583，命令按预期返回退出码 1。')
+d.add_paragraph('本轮验证在本机完成。远程工作流尚未运行，浏览器端到端测试仍需准备独立演示数据。')
 d.save(root/'求职雷达开发问题记录.docx')
