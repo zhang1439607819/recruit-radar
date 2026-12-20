@@ -2,16 +2,21 @@
 
 面向研二/应届求职场景的轻量级**全链路求职信息聚合系统**：覆盖央国企校招、银行、公务员、事业单位、教资等公开招录信息，实现「分层数据采集 → 清洗去噪与幂等去重 → 临近截止标红 → 微信定时摘要推送 → 移动端 PWA 投递追踪」完整闭环。
 
+## V2.6.2 容器部署与恢复演练
+
+[部署和回退手册](docs/deployment.md) 包含独立目录启动、就绪检查、恢复后重新登录和切回原库的流程。运行 `.venv/bin/python scripts/deploy_check.py` 在临时目录中构建镜像并演练。使用 `--native` 可在本机已有前端构建和 Python 依赖的条件下单独验证服务。
+
 ## V2.6.1 版本管理与自动化检查
 
 安装项目依赖后，在项目根目录运行 `bash scripts/check.sh`。只检查一端可加 `backend` 或 `web`。后端优先使用项目的 `.venv`，测试期间使用临时数据库和本地编码器。前端构建会更新 `web/dist`。
 
-[GitHub Actions 工作流](.github/workflows/ci.yml) 在推送、拉取请求和手动触发时并行执行两项检查。启用前需将代码推送至已开启 Actions 的 GitHub 仓库。工作流只读仓库内容，不部署服务。
+[GitHub Actions 工作流](.github/workflows/ci.yml) 在推送、拉取请求和手动触发时先并行执行前后端检查，通过后再运行容器演练。启用前需将代码推送至已开启 Actions 的 GitHub 仓库。工作流只读仓库内容，不部署服务。
 
 | 作业 | 环境与依赖 | 检查内容 |
 | --- | --- | --- |
 | backend | Python 3.11，`python -m pip install -r backend/requirements.txt` | pytest、后端留出集排序回归和指标报告 |
 | web | Node.js 20，`npm --prefix web ci` | 排序和 HTTP 测试、前端排序回归、Vue 类型检查、Vite 构建与入口文件检查 |
+| deployment | Docker Compose、Python 3.11、httpx | 镜像构建、启动、异常退出后重建、备份恢复与会话失效 |
 
 后端留出集有 21 个查询和 58 个岗位，多阶段排序的 Recall@3、NDCG@5、词表外 Recall@3 至少为 0.964、0.982、0.929。前端合成集覆盖 12 个意向和 32 个岗位，六项下限见 [evaluate.mjs](web/evaluate.mjs)。两套数据分别用于发现回归，不能据此推断真实投递效果。指标按三位小数比较。如果更换评测集，应保留新旧数据的评测结果并说明调整理由。
 

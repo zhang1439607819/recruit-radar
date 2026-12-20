@@ -9,3 +9,12 @@ web/dist
 *.pyc
 .DS_Store
 .pytest_cache
+.env.*
+**/.env
+**/.env.*
+**/*.db*
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/*.pdf
+**/*.docx

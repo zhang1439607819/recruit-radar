@@ -44,3 +44,18 @@ jobs:
       - run: npm --prefix web ci
       - name: Frontend tests, ranking thresholds, type check and build
         run: bash scripts/check.sh web
+
+  deployment:
+    needs: [backend, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'httpx>=0.27,<1'
+      - name: Compose startup, crash recovery and backup restore
+        run: python scripts/deploy_check.py

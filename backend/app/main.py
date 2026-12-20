@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+import sqlite3
 from threading import Lock
 from time import monotonic
 from collections import deque
 import logging
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from typing import AsyncIterator
 
@@ -99,6 +100,20 @@ def create_app(cfg: Settings | None = None) -> FastAPI:
     @app.get("/api/health")
     def health():
         return {"status":"ok"}
+
+    @app.get("/api/ready")
+    def ready():
+        # Never recreate a missing database from a probe.
+        uri = ctx.db.db_path.absolute().as_uri() + "?mode=ro"
+        try:
+            with closing(sqlite3.connect(uri, uri=True, timeout=1)) as con:
+                con.execute("SELECT version FROM jobs LIMIT 1").fetchone()
+                if active_cfg.account_mode:
+                    con.execute("SELECT workspace FROM accounts LIMIT 1").fetchone()
+                    con.execute("SELECT expires FROM account_sessions LIMIT 1").fetchone()
+        except sqlite3.Error:
+            return JSONResponse({"status": "unavailable"}, status_code=503)
+        return {"status": "ready"}
 
     if active_cfg.account_mode:
         from app.api.accounts import initialize
